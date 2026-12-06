@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tính năng – Vertex</title>
+<meta name="description" content="Danh mục 42 nhóm tính năng của Vertex: viết tay, dựng hình, đồ thị, công thức, công cụ Toán Lí Hóa Sinh Anh. Bấm vào từng tính năng để xem hướng dẫn chi tiết.">
+<meta name="theme-color" content="#24273a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tính năng – Vertex">
+<meta property="og:url" content="https://akari310.github.io/Vertex-Site/tinh-nang.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,800;1,9..144,500;1,9..144,650&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #c6a0f6;
+  --ink-deep: #cad3f5;
+  --ink-soft: #b7bdf8;
+  --paper: #24273a;
+  --paper-2: #1e2030;
+  --rule: rgba(110, 115, 141, .28);
+  --margin: rgba(198, 160, 246, .28);
+  --text: #cad3f5;
+  --muted: #a5adcb;
+  --line: #494d64;
+  --blue: #8aadf4;
+  --green: #a6da95;
+  --hl: rgba(238, 212, 159, .24);
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --hand: "Patrick Hand", "Segoe Print", cursive;
+  --radius: 18px;
+  --shadow: 0 1px 0 rgba(17, 17, 27, .35), 0 24px 54px -26px rgba(10, 10, 18, .75);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--text); background: var(--paper); font: 400 17px/1.65 var(--sans);
+  overflow-x: hidden;
+}
+/* The whole site is a page of the app's ruled paper. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 35px, var(--rule) 35px 36px);
+  opacity: .55;
+}
+body::after {
+  content: ""; position: fixed; top: 0; bottom: 0; left: max(18px, calc(50% - 640px)); width: 2px; z-index: -1;
+  background: var(--margin); opacity: .7; pointer-events: none;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+.wrap { width: min(1180px, 100% - 48px); margin: 0 auto; }
+.hand { font-family: var(--hand); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* --- Buttons --- */
+.btn {
+  --bg: var(--ink); --fg: #181926;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px;
+  background: var(--bg); color: var(--fg); border: 1.5px solid var(--bg); text-decoration: none; font: 600 15.5px/1 var(--sans);
+  cursor: pointer; transition: transform .2s cubic-bezier(.3,.7,.3,1.4), box-shadow .2s, background .2s;
+  box-shadow: 0 10px 22px -14px rgba(198, 160, 246, .35);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(198, 160, 246, .35); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn small { font-weight: 500; opacity: .75; font-size: 12.5px; }
+.btn.ghost { --bg: transparent; --fg: var(--ink); box-shadow: none; border-color: rgba(198, 160, 246, .45); }
+.btn.ghost:hover { background: rgba(198, 160, 246, .12); }
+.btn[aria-disabled="true"] { --bg: #363a4f; --fg: #6e738d; border-color: #363a4f; box-shadow: none; cursor: default; pointer-events: none; }
+
+/* --- Header --- */
+header.top {
+  position: sticky; top: 0; z-index: 30; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: rgba(30, 32, 48, .85); border-bottom: 1px solid rgba(73, 77, 100, .8);
+}
+.nav { display: flex; align-items: center; gap: 28px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 650 21px/1 var(--serif); color: var(--ink); letter-spacing: -.01em; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 6px 14px -8px rgba(198, 160, 246, .45); }
+.nav ul { display: flex; gap: 24px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+.nav ul a { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--muted); }
+.nav ul a:hover { color: var(--ink); }
+.nav .btn { min-height: 40px; padding: 0 18px; font-size: 14.5px; }
+.menu-toggle { display: none; }
+
+footer { margin-top: 96px; padding: 36px 0 calc(36px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; background: rgba(24, 25, 38, .82); }
+.foot { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--ink); text-decoration: underline; }
+.foot .brand { font-size: 18px; margin-right: auto; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--ink); }
+h1 {
+  margin: 18px 0 22px; font: 800 clamp(42px, 6vw, 74px)/1.02 var(--serif); letter-spacing: -.025em; color: var(--ink-deep);
+  font-variation-settings: "opsz" 144;
+}
+h1 em { font-style: italic; font-weight: 650; color: var(--ink); position: relative; white-space: nowrap; }
+h1 em::after {
+  content: ""; position: absolute; left: -2%; right: -2%; bottom: .06em; height: .18em; z-index: -1;
+  background: var(--hl); border-radius: 40% 60% 50% 40%; transform: skewX(-12deg) scaleX(0); transform-origin: left;
+  animation: swipe .7s 1.6s cubic-bezier(.6,.1,.3,1) forwards;
+}
+@keyframes swipe { to { transform: skewX(-12deg) scaleX(1); } }
+.lead { font-size: 19px; color: var(--muted); max-width: 33em; margin: 0 0 30px; }
+.lead b { color: var(--text); font-weight: 600; }
+
+.nav ul a.on { color: var(--ink); font-weight: 600; }
+.page-h { padding: 56px 0 18px; }
+.page-h h1 { font-size: clamp(38px, 5.4vw, 64px); margin: 16px 0 16px; }
+.page-h h1 em::after { animation-delay: .5s; }
+.page-h .lead { margin-bottom: 0; }
+.search { position: relative; margin-top: 26px; max-width: 560px; }
+.search svg { position: absolute; left: 18px; top: 26px; transform: translateY(-50%); width: 20px; height: 20px; color: var(--ink-soft); pointer-events: none; }
+.search input { width: 100%; min-height: 52px; padding: 0 48px 0 50px; border: 1.5px solid rgba(198,160,246,.4); border-radius: 999px; background: #1e2030; color: var(--text); font: 500 16px/1 var(--sans); box-shadow: var(--shadow); -webkit-appearance: none; appearance: none; }
+.search input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 4px rgba(198,160,246,.18); }
+.search input::-webkit-search-cancel-button { display: none; }
+.search button { position: absolute; right: 6px; top: 26px; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 22px; cursor: pointer; }
+.search button[hidden] { display: none; }
+.search-info { margin: 10px 0 0 6px; font-family: var(--hand); font-size: 19px; color: var(--ink); min-height: 1.4em; }
+.empty { display: none; padding: 48px 0; text-align: center; color: var(--muted); font-family: var(--hand); font-size: 22px; }
+.fc[hidden], .grp[hidden] { display: none; }
+.jump { position: sticky; top: 68px; z-index: 20; margin: 26px 0 8px; padding: 10px 0; background: rgba(30,32,48,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px dashed var(--line); }
+.jump .wrap { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.jump .wrap::-webkit-scrollbar { display: none; }
+.jump a { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px; border: 1px solid var(--line); border-radius: 999px; background: #2c3046; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.jump a b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #181926; font: 700 14px/1 var(--serif); }
+.jump a:hover { color: var(--ink); border-color: var(--margin); }
+.grp { padding-top: 56px; scroll-margin-top: 130px; }
+.grp-h { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 24px; }
+.grp-l { flex: none; font: 800 64px/.9 var(--serif); color: var(--ink); opacity: .9; width: 64px; text-align: center; }
+.grp-h h2 { margin: 0 0 4px; font: 700 clamp(26px, 3.2vw, 36px)/1.15 var(--serif); color: var(--ink-deep); letter-spacing: -.01em; }
+.grp-h p { margin: 0; color: var(--muted); max-width: 46em; }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding-left: 84px; }
+.fc { display: flex; flex-direction: column; background: #2c3046; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .2s, border-color .2s; }
+.fc:hover { transform: translateY(-3px); border-color: var(--margin); }
+.fc-main { position: relative; display: block; padding: 18px 20px 14px 62px; text-decoration: none; flex: 1; }
+.fc-n { position: absolute; left: 18px; top: 18px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--paper-2); color: var(--ink); font: 700 15px/1 var(--serif); }
+.fc h3 { margin: 0 0 6px; font: 650 19px/1.3 var(--serif); color: var(--ink-deep); }
+.fc-main:hover h3 { color: var(--ink); text-decoration: underline; text-decoration-color: var(--margin); text-underline-offset: 3px; }
+.fc p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 16px 62px; }
+.chips a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--paper-2); color: var(--ink); font-size: 13px; font-weight: 500; text-decoration: none; }
+.chips a:hover { background: var(--ink); color: #181926; }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .5s; }
+.reveal.in { opacity: 1; transform: none; }
+@media (max-width: 760px) {
+  .nav ul { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 16px 16px; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .nav ul.open { display: flex; }
+  .nav ul a { display: block; padding: 12px 4px; font-size: 16px; border-bottom: 1px solid var(--line); }
+  .menu-toggle { display: grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: #2c3046; color: var(--ink); }
+  .menu-toggle svg { width: 22px; height: 22px; }
+  .nav > .btn { display: none; }
+  .grp-h { flex-direction: column; gap: 6px; }
+  .grp-l { width: auto; text-align: left; font-size: 48px; }
+  .fgrid { padding-left: 0; grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .fc { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="wrap nav" aria-label="Chính">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="34" height="34">Vertex</a>
+    <ul id="menu">
+      <li><a class="on" href="tinh-nang.html" aria-current="page">Tính năng</a></li>
+      <li><a href="index.html#tai-ve">Tải về</a></li>
+      <li><a href="index.html#bang-gia">Bảng giá</a></li>
+      <li><a href="huong-dan.html">Hướng dẫn</a></li>
+      <li><a href="index.html#ho-tro">Hỗ trợ</a></li>
+    </ul>
+    <a class="btn" href="index.html#tai-ve">Tải miễn phí</a>
+    <button class="menu-toggle" aria-label="Mở menu" aria-controls="menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </nav>
+</header>
+<main>
+<div class="wrap page-h">
+  <span class="eyebrow">Tính năng · 42 mục</span>
+  <h1>Mọi thứ Vertex <em>làm được</em></h1>
+  <p class="lead">Bấm vào một tính năng để mở đúng mục trong <b>Hướng dẫn sử dụng</b>: dùng để làm gì, các bước bấm, ví dụ làm theo.</p>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    <input id="q" type="search" placeholder="Tìm tính năng: đồ thị, thước đo độ, xuất pdf..." autocomplete="off" aria-label="Tìm tính năng">
+    <button type="button" id="qx" aria-label="Xóa tìm kiếm" hidden>×</button>
+    <div class="search-info" id="qinfo" aria-live="polite"></div>
+  </div>
+</div>
+<nav class="jump" aria-label="Nhóm tính năng"><div class="wrap"><a href="#phan-a"><b>A</b>Làm quen</a><a href="#phan-b"><b>B</b>Sổ, trang, lưu file</a><a href="#phan-c"><b>C</b>Viết và vẽ tay</a><a href="#phan-d"><b>D</b>Chữ, hình, đồ thị, công thức</a><a href="#phan-e"><b>E</b>Chỉnh sửa</a><a href="#phan-f"><b>F</b>Ảnh, PDF, xuất file</a><a href="#phan-g"><b>G</b>Cài đặt</a><a href="#phan-h"><b>H</b>Thực hành và tra cứu</a></div></nav>
+<div class="wrap">
+<section class="grp" id="phan-a"><div class="grp-h"><span class="grp-l">A</span><div><h2>Làm quen</h2><p>Mở app lần đầu: bản quyền, màn hình làm việc, công cụ tiện cho lớp học.</p></div></div><div class="fgrid"><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-1"><span class="fc-n">1</span><h3>Cách đọc tài liệu</h3><p>Quy ước bấm, kéo, phím tắt và tên nút dùng trong hướng dẫn.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-2"><span class="fc-n">2</span><h3>Bản đầy đủ miễn phí</h3><p>Mở sẵn toàn bộ tính năng trên Windows PC, cập nhật thủ công khi cần.</p></a><div class="chips"><a href="huong-dan.html#muc-2">Tính năng mở sẵn</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-3"><span class="fc-n">3</span><h3>Màn hình làm việc</h3><p>Thanh công cụ, cột trang, bảng Ưa thích, đồng hồ đếm ngược, gọi tên học sinh ngẫu nhiên.</p></a><div class="chips"><a href="huong-dan.html#muc-3-3">Ưa thích</a><a href="huong-dan.html#muc-3-4">Đồng hồ đếm ngược</a><a href="huong-dan.html#muc-3-5">Gọi tên ngẫu nhiên</a></div></article></div></section><section class="grp" id="phan-b"><div class="grp-h"><span class="grp-l">B</span><div><h2>Sổ, trang, lưu file</h2><p>Tạo và sắp xếp sổ, thư viện, trang, giấy kẻ, thu phóng và trình chiếu.</p></div></div><div class="fgrid"><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-4"><span class="fc-n">4</span><h3>Tạo, lưu, mở sổ</h3><p>Sổ mới, lưu lần đầu, lưu ra USB, tự động lưu, nhiều tab sổ.</p></a><div class="chips"><a href="huong-dan.html#muc-4-5">Tự động lưu</a><a href="huong-dan.html#muc-4-6">Tab sổ</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-5"><span class="fc-n">5</span><h3>Thư viện và project</h3><p>Gom sổ vào project và thư mục màu, đồng bộ Google Drive giữa các máy.</p></a><div class="chips"><a href="huong-dan.html#muc-5-2">Project</a><a href="huong-dan.html#muc-5-7">Màu thư mục</a><a href="huong-dan.html#muc-5-9">Đồng bộ Google Drive</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-6"><span class="fc-n">6</span><h3>Làm việc với trang</h3><p>Thêm, đổi thứ tự, xóa nhiều trang, menu từng trang.</p></a><div class="chips"><a href="huong-dan.html#muc-6-1">Thêm trang</a><a href="huong-dan.html#muc-6-3">Đổi thứ tự</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-7"><span class="fc-n">7</span><h3>Chọn giấy cho sổ</h3><p>Giấy kẻ ô, kẻ dòng, giấy thi, dùng mẫu giấy riêng.</p></a><div class="chips"><a href="huong-dan.html#muc-7-1">Giấy mẫu riêng</a><a href="huong-dan.html#muc-7-2">Mẫu giấy hay dùng</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-8"><span class="fc-n">8</span><h3>Sheet</h3><p>Nhiều sheet trong một sổ, như các lớp bài.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-9"><span class="fc-n">9</span><h3>Thu phóng, di chuyển, trình chiếu</h3><p>Phóng to, cuộn, toàn màn hình, chiếu lên tivi / máy chiếu, trình chiếu từng trang.</p></a><div class="chips"><a href="huong-dan.html#muc-9-4">Chiếu lên tivi</a><a href="huong-dan.html#muc-9-5">Trình chiếu từng trang</a></div></article></div></section><section class="grp" id="phan-c"><div class="grp-h"><span class="grp-l">C</span><div><h2>Viết và vẽ tay</h2><p>Bút, bút dạ quang, nét đứt, laser, tẩy: viết như trên giấy.</p></div></div><div class="fgrid"><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-10"><span class="fc-n">10</span><h3>Viết bằng bút</h3><p>Bút cảm ứng Windows Ink, bảng vẽ Wacom, chuột; áp lực nét.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-11"><span class="fc-n">11</span><h3>Bút có sẵn và cỡ nét</h3><p>Các loại bút, đổi màu và cỡ nét nhanh.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-12"><span class="fc-n">12</span><h3>Tự kẻ thẳng, tự thành hình</h3><p>Vẽ nguệch ngoạc, app tự nắn thành đường thẳng, hình tròn, tam giác.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-13"><span class="fc-n">13</span><h3>Kẻ thẳng bằng tay</h3><p>Kẻ đường thẳng bằng tay, không cần thước.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-14"><span class="fc-n">14</span><h3>Bút dạ quang</h3><p>Tô sáng chữ, công thức.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-15"><span class="fc-n">15</span><h3>Nét đứt</h3><p>Nét đứt, chấm gạch cho đường phụ.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-16"><span class="fc-n">16</span><h3>Bút nháp</h3><p>Viết nháp lên bài, xóa sạch khi xong.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-17"><span class="fc-n">17</span><h3>Bút laser</h3><p>Chỉ lên trang khi giảng, vệt sáng tự tan.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-18"><span class="fc-n">18</span><h3>Tẩy</h3><p>Tẩy nét, tẩy cả nét, đầu tẩy của bút.</p></a></article></div></section><section class="grp" id="phan-d"><div class="grp-h"><span class="grp-l">D</span><div><h2>Chữ, hình, đồ thị, công thức</h2><p>Phần nặng nhất của Vertex: hình học, đồ thị, công thức và công cụ các môn.</p></div></div><div class="fgrid"><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-19"><span class="fc-n">19</span><h3>Gõ chữ, khung chữ, bảng</h3><p>Chữ gõ, khung quanh chữ, bảng biểu.</p></a><div class="chips"><a href="huong-dan.html#muc-19-1">Khung chữ</a><a href="huong-dan.html#muc-19-2">Bảng</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-20"><span class="fc-n">20</span><h3>Đường kẻ, mũi tên, chú thích</h3><p>Mũi tên nối khung, chú thích chỉ vào hình.</p></a><div class="chips"><a href="huong-dan.html#muc-20-1">Mũi tên nối khung</a><a href="huong-dan.html#muc-20-2">Chú thích</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-21"><span class="fc-n">21</span><h3>Vẽ hình có sẵn</h3><p>Hình phẳng, hình khối 3D, trải hình, thiết diện, nét khuất, hình mẫu của tôi.</p></a><div class="chips"><a href="huong-dan.html#muc-21-3">Xoay hình 3D</a><a href="huong-dan.html#muc-21-5">Thiết diện</a><a href="huong-dan.html#muc-21-6">Nét khuất</a><a href="huong-dan.html#muc-21-10">Đường ngắn nhất</a><a href="huong-dan.html#muc-21-12">Hình mẫu của tôi</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-22"><span class="fc-n">22</span><h3>Dựng hình động</h3><p>Dựng hình như GeoGebra: kéo điểm, hình chạy theo.</p></a><div class="chips"><a href="huong-dan.html#muc-22-2">Công cụ</a><a href="huong-dan.html#muc-22-5">Hình không gian</a><a href="huong-dan.html#muc-22-6">Thanh trượt</a><a href="huong-dan.html#muc-22-7">Kiểm tra quan hệ</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-23"><span class="fc-n">23</span><h3>Đồ thị hàm số</h3><p>Gõ hàm là có đồ thị; bảng biến thiên, tròn xoay, Oxyz, studio 3D, hàm có tham số m.</p></a><div class="chips"><a href="huong-dan.html#muc-23-1">Vẽ đồ thị</a><a href="huong-dan.html#muc-23-7">Bảng biến thiên</a><a href="huong-dan.html#muc-23-8">Tròn xoay</a><a href="huong-dan.html#muc-23-10">Oxyz</a><a href="huong-dan.html#muc-23-12">Studio 3D</a><a href="huong-dan.html#muc-23-13">Tham số m</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-24"><span class="fc-n">24</span><h3>Miền nghiệm bất phương trình</h3><p>Tô miền nghiệm của hệ bất phương trình hai ẩn.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-25"><span class="fc-n">25</span><h3>Công thức và công cụ các môn</h3><p>Công thức Toán đẹp như sách; Hóa, Lí, Sinh, Tiếng Anh; Xác suất, Lượng giác, Thống kê.</p></a><div class="chips"><a href="huong-dan.html#muc-25-1">Đề LaTeX</a><a href="huong-dan.html#muc-25-2">Phương trình hóa học</a><a href="huong-dan.html#muc-25-3">Bảng tuần hoàn</a><a href="huong-dan.html#muc-25-5">Mạch điện</a><a href="huong-dan.html#muc-25-7">Quang hình</a><a href="huong-dan.html#muc-25-17">Phả hệ</a><a href="huong-dan.html#muc-25-24">Xác suất</a><a href="huong-dan.html#muc-25-26">Thống kê</a><a href="huong-dan.html#muc-25-28">Tiếng Anh</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-26"><span class="fc-n">26</span><h3>Tô màu</h3><p>Tô miền đa giác và các vùng kín.</p></a><div class="chips"><a href="huong-dan.html#muc-26-1">Tô đa giác</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-27"><span class="fc-n">27</span><h3>Thước và compa</h3><p>Thước kẻ, ê-ke, thước đo độ, thước tròn, thước parabol, compa trên trang.</p></a><div class="chips"><a href="huong-dan.html#muc-27-2">Thước kẻ</a><a href="huong-dan.html#muc-27-3">Thước đo độ</a><a href="huong-dan.html#muc-27-7">Compa</a></div></article></div></section><section class="grp" id="phan-e"><div class="grp-h"><span class="grp-l">E</span><div><h2>Chỉnh sửa</h2><p>Chọn, di chuyển, đổi cỡ, sao chép, căn dòng, chèn khoảng trống.</p></div></div><div class="fgrid"><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-28"><span class="fc-n">28</span><h3>Chọn, di chuyển, đổi cỡ</h3><p>Các kiểu chọn, cắt một phần ảnh.</p></a><div class="chips"><a href="huong-dan.html#muc-28-1">Các kiểu chọn</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-29"><span class="fc-n">29</span><h3>Thanh chọn</h3><p>Đổi màu, nét, tên điểm, độ dài ngay trên vật đang chọn.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-30"><span class="fc-n">30</span><h3>Sao chép, cắt, dán, hoàn tác</h3><p>Hoàn tác, làm lại, dán nhiều lần.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-31"><span class="fc-n">31</span><h3>Căn dòng chữ viết tay</h3><p>Chữ viết tay thẳng hàng, đều dòng.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-32"><span class="fc-n">32</span><h3>Chèn khoảng trống</h3><p>Tách trang ra để thêm chỗ giữa bài.</p></a></article></div></section><section class="grp" id="phan-f"><div class="grp-h"><span class="grp-l">F</span><div><h2>Ảnh, PDF, xuất file</h2><p>Chèn ảnh, nhập PDF / Word, xuất PNG và PDF, quay màn hình.</p></div></div><div class="fgrid"><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-33"><span class="fc-n">33</span><h3>Ảnh, sticker, ghi chú, băng dán</h3><p>Chèn ảnh, sticker, mảnh ghi chú, băng dán trang trí.</p></a><div class="chips"><a href="huong-dan.html#muc-33-1">Sticker</a><a href="huong-dan.html#muc-33-2">Mảnh ghi chú</a><a href="huong-dan.html#muc-33-3">Băng dán</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-34"><span class="fc-n">34</span><h3>Nhập PDF, Word, HTML, Ink</h3><p>Viết lên file PDF, nhập Word, mở sổ Scrble Ink.</p></a><div class="chips"><a href="huong-dan.html#muc-34-1">Nhập Word</a><a href="huong-dan.html#muc-34-3">Sổ Scrble Ink</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-35"><span class="fc-n">35</span><h3>Xuất PNG</h3><p>Xuất trang ra ảnh PNG.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-36"><span class="fc-n">36</span><h3>Xuất PDF và tiện ích</h3><p>Xuất PDF; quay màn hình, ghi âm, web nổi, máy tính NoteCalc, chụp vùng.</p></a><div class="chips"><a href="huong-dan.html#muc-36-1">Quay màn hình</a><a href="huong-dan.html#muc-36-4">NoteCalc</a><a href="huong-dan.html#muc-36-5">Chụp màn hình</a></div></article></div></section><section class="grp" id="phan-g"><div class="grp-h"><span class="grp-l">G</span><div><h2>Cài đặt</h2><p>Môn dạy, thanh công cụ, ngôn ngữ, giao diện tối.</p></div></div><div class="fgrid"><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-37"><span class="fc-n">37</span><h3>Hộp Cài đặt, chọn môn dạy</h3><p>Chọn Toán, Lí, Hóa, Sinh, Anh để hiện đúng công cụ.</p></a><div class="chips"><a href="huong-dan.html#muc-37-1">Chọn môn dạy</a></div></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-38"><span class="fc-n">38</span><h3>Sắp xếp thanh công cụ, ngôn ngữ</h3><p>Ẩn / đổi vị trí công cụ, đặt thanh ở bốn phía, tiếng Việt / Anh, giao diện tối.</p></a><div class="chips"><a href="huong-dan.html#muc-38-2">Đổi vị trí</a><a href="huong-dan.html#muc-38-5">Ngôn ngữ</a><a href="huong-dan.html#muc-38-6">Giao diện tối</a></div></article></div></section><section class="grp" id="phan-h"><div class="grp-h"><span class="grp-l">H</span><div><h2>Thực hành và tra cứu</h2><p>Bài mẫu, bảng phím tắt, xử lý sự cố.</p></div></div><div class="fgrid"><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-40"><span class="fc-n">40</span><h3>Bài thực hành mẫu</h3><p>Làm theo từng bước một bài hoàn chỉnh.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-41"><span class="fc-n">41</span><h3>Bảng phím tắt</h3><p>Tất cả phím tắt, đặt phím cho từng công cụ.</p></a></article><article class="fc reveal"><a class="fc-main" href="huong-dan.html#muc-42"><span class="fc-n">42</span><h3>Xử lý sự cố</h3><p>Lỗi hay gặp và cách xử lý.</p></a></article></div></section>
+<p class="empty" id="empty">Không có tính năng nào khớp. Thử từ khóa khác nhé.</p>
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="28" height="28" style="width:28px;height:28px">Vertex</a>
+    <a href="index.html#tai-ve">Tải về</a>
+    <a href="huong-dan.html">Hướng dẫn sử dụng</a>
+    <a href="HuongDanSuDung-Vertex.pdf" target="_blank" rel="noopener">Hướng dẫn (PDF)</a>
+    <a href="privacy.html">Chính sách quyền riêng tư</a>
+    <a href="terms.html">Điều khoản dịch vụ</a>
+    <span>© <span id="year">2026</span> Vertex</span>
+  </div>
+</footer>
+<script>
+const toggle = document.querySelector(".menu-toggle"), menu = document.getElementById("menu");
+toggle.addEventListener("click", () => { const o = menu.classList.toggle("open"); toggle.setAttribute("aria-expanded", String(o)); });
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+} else document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+// Search: matches title, description and sub-feature chips, ignoring case and Vietnamese accents.
+const norm = (s) => s.toLowerCase().replace(/đ/g, "d").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const cards = [...document.querySelectorAll(".fc")].map((el) => ({ el, text: norm(el.textContent) }));
+const groups = [...document.querySelectorAll(".grp")];
+const q = document.getElementById("q"), qx = document.getElementById("qx"), info = document.getElementById("qinfo"), empty = document.getElementById("empty");
+function run() {
+  const phrase = norm(q.value).trim().replace(/\s+/g, " "), words = phrase ? [phrase] : [];
+  let n = 0;
+  cards.forEach((c) => { const hit = words.every((w) => c.text.includes(w)); c.el.hidden = !hit; if (hit) n++; });
+  groups.forEach((g) => { g.hidden = !g.querySelector(".fc:not([hidden])"); });
+  qx.hidden = !q.value;
+  info.textContent = words.length ? (n ? n + " tính năng khớp" : "") : "";
+  empty.style.display = words.length && !n ? "block" : "none";
+  document.querySelector(".jump").style.display = words.length ? "none" : "";
+}
+q.addEventListener("input", run);
+qx.addEventListener("click", () => { q.value = ""; run(); q.focus(); });
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
