@@ -1,30 +1,45 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chính sách quyền riêng tư – Vertex</title>
+<title>Privacy Policy – Vertex</title>
 <link rel="icon" type="image/png" href="https://akari310.github.io/Vertex-Site/favicon.png">
+<script>(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=(q==="en"||q==="vi")?q:(localStorage.getItem("vertex_lang")||"en");if(l==="vi"){document.documentElement.lang="vi";document.write('<style id="vi-cloak">body{visibility:hidden}</style>');}}catch(e){}})();</script>
 <style>
   :root { --accent: #c6a0f6; --text: #cad3f5; --muted: #a5adcb; --line: #494d64; --bg: #24273a; color-scheme: dark; }
   code { background: #1e2030; padding: 1px 6px; border-radius: 5px; border: 1px solid #363a4f; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header.top { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(10px); background: rgba(30,32,48,.88); border-bottom: 1px solid var(--line); }
+  .nav { max-width: 960px; margin: 0 auto; padding: 0 16px; height: 60px; display: flex; align-items: center; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; font: 700 19px/1 Georgia, serif; color: var(--accent); margin-right: auto; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  .nav a.nl { text-decoration: none; color: var(--muted); font-size: 14.5px; font-weight: 500; }
+  .nav a.nl:hover { color: var(--accent); }
   main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
   h1 { color: var(--accent); font-size: 28px; margin: 0 0 4px; }
   h2 { color: var(--accent); font-size: 20px; margin: 32px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
   .meta { color: var(--muted); margin: 0 0 24px; }
-  .lang { margin: 0 0 24px; }
-  .lang a { color: var(--accent); margin-right: 16px; }
-  hr { border: none; border-top: 2px solid var(--line); margin: 48px 0; }
   a { color: var(--accent); }
   ul { padding-left: 22px; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
+<header class="top">
+  <nav class="nav">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="28" height="28">Vertex</a>
+    <a class="nl" href="tinh-nang.html" data-i18n="navFeatures">Features</a>
+    <a class="nl" href="huong-dan.html" data-i18n="navGuide">Guide</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" class="on">EN</button>
+      <button type="button" data-set-lang="vi">VI</button>
+    </div>
+  </nav>
+</header>
 <main>
-<p class="lang"><a href="#vi">Tiếng Việt</a><a href="#en">English</a></p>
 
-<section id="vi" lang="vi">
+<section id="vi" lang="vi" hidden>
 <h1>Chính sách quyền riêng tư của Vertex</h1>
 <p class="meta">Có hiệu lực từ ngày 26/11/2026 · Áp dụng cho ứng dụng Vertex trên Windows.</p>
 
@@ -90,8 +105,6 @@ Chúng tôi không bán, cho thuê hay dùng dữ liệu của bạn cho quảng
 <h2>11. Liên hệ</h2>
 <p>Mọi câu hỏi về quyền riêng tư: </p>
 </section>
-
-<hr>
 
 <section id="en" lang="en">
 <h1>Vertex Privacy Policy</h1>
@@ -160,5 +173,19 @@ We do not sell or rent your data or use it for advertising.</p>
 <p>Questions about privacy: </p>
 </section>
 </main>
+<script>
+window.VERTEX_DICT = {
+  _title: "Chính sách quyền riêng tư – Vertex",
+  navFeatures: "Tính năng",
+  navGuide: "Hướng dẫn"
+};
+window.onVertexLangChange = function (lang) {
+  document.getElementById("vi").hidden = lang !== "vi";
+  document.getElementById("en").hidden = lang !== "en";
+};
+if (location.hash === "#vi") { try { localStorage.setItem("vertex_lang", "vi"); } catch(e) {} }
+if (location.hash === "#en") { try { localStorage.setItem("vertex_lang", "en"); } catch(e) {} }
+</script>
+<script src="assets/i18n.js"></script>
 </body>
 </html>
