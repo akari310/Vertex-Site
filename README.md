@@ -10,6 +10,11 @@
   </p>
 
   <p>
+    <a href="README.md"><img src="https://img.shields.io/badge/Language-English-8b5cf6?style=for-the-badge" alt="English" /></a>
+    <a href="README.vi.md"><img src="https://img.shields.io/badge/Language-Ti%E1%BA%BFng%20Vi%E1%BB%87t-363a4f?style=for-the-badge" alt="Tiếng Việt" /></a>
+  </p>
+
+  <p>
     <a href="https://akari310.github.io/Vertex-Site/">Open Vertex Site</a> ·
     <a href="https://akari310.github.io/Vertex-Site/#tai-ve">Download</a> ·
     <a href="https://akari310.github.io/Vertex-Site/tinh-nang.html">Features</a> ·
